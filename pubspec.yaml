@@ -1,0 +1,52 @@
+name: pneumonia_detector
+description: "Pneumonia Detection App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.8
+
+  # Image handling
+  image_picker: ^1.0.4
+
+  # AJOUTÉ: Pour Web + Mobile
+  file_picker: ^5.3.3
+
+  # TFLite - CHOISISSEZ UN SEUL
+  tflite: ^1.1.2  # Option 1: Plus simple
+  # tflite_flutter: ^0.10.0  # Option 2: Plus avancé
+
+  # TTS (Text to Speech)
+  flutter_tts: ^4.2.0
+
+  # File handling
+  path_provider: ^2.1.0
+
+  http: ^1.1.0  # Pour appeler l'API Ollama
+  flutter_markdown: ^0.7.7+1
+
+  # Firebase - VERSIONS MISES À JOUR
+  firebase_core: ^3.0.0          # ⬅️ CHANGÉ à v3 (requis par cloud_firestore)
+  firebase_auth: ^5.0.0          # ⬅️ CHANGÉ à v5 (compatible avec firebase_core v3)
+  cloud_firestore: ^5.0.0
+  google_sign_in: ^6.2.0 # ⬅️ AJOUTÉ (version compatible)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/model/pneumonia_classifier.tflite
+    - assets/model/labels.txt
+    - assets/images/
